@@ -19,7 +19,6 @@ export default function NotePage() {
   const [noteText, setNoteText] = useState('')
   const [stockCode, setStockCode] = useState('')
   const [saving, setSaving] = useState(false)
-  const [saved, setSaved] = useState(false)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -41,9 +40,8 @@ export default function NotePage() {
       body: JSON.stringify({ noteText, stockCode: stockCode || undefined }),
     })
     setSaving(false)
-    setSaved(true)
-    setTimeout(() => setSaved(false), 2000)
-  }, [name, noteText, stockCode])
+    router.push('/list')
+  }, [name, noteText, stockCode, router])
 
   const handleDelete = useCallback(async () => {
     if (!confirm('確定要刪除這則筆記嗎？')) return
@@ -73,24 +71,24 @@ export default function NotePage() {
       </div>
 
       <div>
-        <label className="mb-1 block text-sm font-medium text-gray-600">股票代碼（選填）</label>
+        <label className="mb-1 block text-sm font-medium text-slate-500">股票代碼（選填）</label>
         <input
           type="text"
           placeholder="如：2330"
           value={stockCode}
           onChange={(e) => setStockCode(e.target.value)}
-          className="w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-base shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-base focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100"
         />
       </div>
 
       <div>
-        <label className="mb-1 block text-sm font-medium text-gray-600">筆記</label>
+        <label className="mb-1 block text-sm font-medium text-slate-500">筆記</label>
         <textarea
           placeholder="記錄這支股票的題材、故事、觀察..."
           value={noteText}
           onChange={(e) => setNoteText(e.target.value)}
           rows={10}
-          className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-base shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 resize-none"
+          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-base focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100 resize-none"
         />
       </div>
 
@@ -98,9 +96,9 @@ export default function NotePage() {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="flex-1 rounded-xl bg-blue-600 py-3 font-semibold text-white shadow-sm disabled:opacity-60 active:scale-95 transition-transform"
+          className="flex-1 rounded-xl bg-blue-500 py-3 font-semibold text-white disabled:opacity-60 active:scale-95 transition-transform"
         >
-          {saving ? '儲存中...' : saved ? '✓ 已儲存' : '儲存'}
+          {saving ? '儲存中...' : '儲存'}
         </button>
         {note?.updatedAt && (
           <button

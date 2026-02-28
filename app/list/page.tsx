@@ -35,7 +35,7 @@ export default async function ListPage() {
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-bold text-gray-900">{note.stockName}</span>
                     {note.stockCode && (
-                      <span className="font-mono text-xs text-blue-600">{note.stockCode}</span>
+                      <span className="font-mono text-xs bg-blue-50 text-blue-500 px-1.5 py-0.5 rounded">{note.stockCode}</span>
                     )}
                     {!note.noteText && (
                       <span className="text-xs text-gray-400">（尚無筆記）</span>

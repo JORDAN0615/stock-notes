@@ -38,13 +38,13 @@ export default function ImageDropzone({ onFile, disabled }: Props) {
       className={`flex cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed p-10 text-center transition-colors ${
         dragging
           ? 'border-blue-400 bg-blue-50'
-          : 'border-gray-300 bg-white hover:border-blue-400 hover:bg-blue-50'
+          : 'border-slate-200 bg-slate-50 hover:border-blue-400 hover:bg-blue-50'
       } ${disabled ? 'cursor-not-allowed opacity-50' : ''}`}
     >
       <span className="text-5xl">📷</span>
       <div>
-        <p className="font-semibold text-gray-700">點選或拖放截圖</p>
-        <p className="mt-1 text-sm text-gray-400">支援 PNG、JPG、HEIC 等格式</p>
+        <p className="font-semibold text-slate-600">點選或拖放截圖</p>
+        <p className="mt-1 text-sm text-slate-400">支援 PNG、JPG、HEIC 等格式</p>
       </div>
       <input
         ref={inputRef}

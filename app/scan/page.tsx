@@ -47,9 +47,9 @@ export default function ScanPage() {
             <span>OCR 識別中...</span>
             <span>{state.progress}%</span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-gray-200">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-gray-100">
             <div
-              className="h-full rounded-full bg-blue-600 transition-all duration-200"
+              className="h-full rounded-full bg-blue-400 transition-all duration-200"
               style={{ width: `${state.progress}%` }}
             />
           </div>
@@ -62,7 +62,7 @@ export default function ScanPage() {
       {state.status === 'done' && (
         <>
           <div className="flex items-center justify-between">
-            <p className="text-sm text-green-600 font-medium">✓ 識別完成</p>
+            <p className="text-sm text-emerald-600 font-medium">✓ 識別完成</p>
             <button
               onClick={() => setState({ status: 'idle' })}
               className="text-sm text-blue-600 hover:underline"
@@ -88,9 +88,9 @@ export default function ScanPage() {
       )}
 
       {state.status === 'idle' && (
-        <div className="rounded-xl bg-blue-50 border border-blue-100 p-4 text-sm text-blue-700">
+        <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm text-slate-600">
           <p className="font-medium">使用說明</p>
-          <ol className="mt-2 space-y-1 text-blue-600 list-decimal list-inside">
+          <ol className="mt-2 space-y-1 text-slate-500 list-decimal list-inside">
             <li>在券商 App 截圖自選股列表</li>
             <li>點選上方區域選取截圖</li>
             <li>等待 OCR 自動識別股票代碼</li>

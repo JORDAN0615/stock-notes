@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#1d4ed8',
+  themeColor: '#3b82f6',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
@@ -22,16 +22,16 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-TW">
-      <body className="min-h-screen bg-gray-50 font-sans antialiased">
+      <body className="min-h-screen bg-slate-50 font-sans antialiased">
         <div className="mx-auto max-w-2xl">
-          <header className="sticky top-0 z-10 border-b border-gray-200 bg-white px-4 py-3">
+          <header className="sticky top-0 z-10 border-b border-gray-100 bg-white px-4 py-3">
             <div className="flex items-center justify-between">
-              <a href="/" className="text-lg font-bold text-blue-700">
-                📒 股票筆記
+              <a href="/" className="text-lg font-semibold text-gray-900 tracking-tight">
+                股票筆記
               </a>
               <nav className="flex gap-4 text-sm">
-                <a href="/scan" className="text-gray-600 hover:text-blue-700">掃描</a>
-                <a href="/list" className="text-gray-600 hover:text-blue-700">列表</a>
+                <a href="/scan" className="text-gray-500 hover:text-blue-500 transition-colors">掃描</a>
+                <a href="/list" className="text-gray-500 hover:text-blue-500 transition-colors">列表</a>
               </nav>
             </div>
           </header>

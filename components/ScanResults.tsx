@@ -71,7 +71,7 @@ export default function ScanResults({ stocks }: Props) {
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-bold text-gray-900">{s.name}</span>
                     {s.code && (
-                      <span className="font-mono text-xs text-blue-600">{s.code}</span>
+                      <span className="font-mono text-xs bg-blue-50 text-blue-500 px-1.5 py-0.5 rounded">{s.code}</span>
                     )}
                   </div>
                   {hasNote ? (
@@ -84,8 +84,8 @@ export default function ScanResults({ stocks }: Props) {
                   href={`/note/${encodeURIComponent(s.name)}`}
                   className={`shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
                     hasNote
-                      ? 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                      : 'bg-blue-600 text-white hover:bg-blue-700'
+                      ? 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      : 'bg-blue-500 text-white hover:bg-blue-600'
                   }`}
                 >
                   {hasNote ? '編輯' : '新增筆記'}
